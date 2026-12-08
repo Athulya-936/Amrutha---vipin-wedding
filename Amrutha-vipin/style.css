@@ -1,0 +1,759 @@
+/* =====================================
+   AMRUTHA & VIPIN WEDDING INVITATION
+   ===================================== */
+
+:root {
+  --wine: #690f1b;
+  --wine-dark: #3f0810;
+  --rose: #9d303e;
+  --gold: #c69a55;
+  --cream: #fff8eb;
+  --ink: #4c2525;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", serif;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* =====================================
+   OPENING SCREEN
+   ===================================== */
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--wine-dark);
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.welcome-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome-image {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("assets/lord.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transform: scale(1.02);
+}
+
+.welcome-shade {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(50, 0, 8, 0.12),
+    rgba(48, 0, 8, 0.65)
+  );
+}
+
+
+/* GOLD BORDER */
+
+.welcome-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 15px;
+  border: 1px solid #d6ae75;
+  pointer-events: none;
+}
+
+.welcome-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 23px;
+  border: 1px solid rgba(214, 174, 117, 0.45);
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  z-index: 6;
+  color: #e6c18a;
+  font-size: 28px;
+  pointer-events: none;
+}
+
+.top-left {
+  top: 18px;
+  left: 22px;
+}
+
+.top-right {
+  top: 18px;
+  right: 22px;
+}
+
+.bottom-left {
+  bottom: 18px;
+  left: 22px;
+}
+
+.bottom-right {
+  bottom: 18px;
+  right: 22px;
+}
+
+
+/* WELCOME TEXT */
+
+.welcome-content {
+  position: relative;
+  z-index: 7;
+  text-align: center;
+  color: #fff4dc;
+  padding: 30px;
+  animation: welcomeAppear 1.8s ease both;
+}
+
+.welcome-small {
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.welcome-content h1 {
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 500;
+  margin: 18px 0;
+}
+
+.welcome-names {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3rem, 10vw, 5rem);
+  color: #f1c985;
+  margin-bottom: 15px;
+}
+
+.welcome-date {
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.gold-button {
+  color: var(--wine-dark);
+  background: #e6c18a;
+  border: 1px solid #f3d8a8;
+  border-radius: 30px;
+  padding: 13px 28px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gold-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #0003;
+}
+
+.welcome-hint {
+  margin-top: 17px;
+  font-size: 0.9rem;
+  color: #f3dfc3;
+}
+
+@keyframes welcomeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =====================================
+   FALLING ROSE PETALS
+   ===================================== */
+
+#petals {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+
+  width: 13px;
+  height: 19px;
+
+  border-radius: 80% 10% 70% 20%;
+
+  background: linear-gradient(
+    135deg,
+    #e33c50,
+    #740016
+  );
+
+  opacity: 0.9;
+
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(600deg);
+  }
+}
+
+
+/* =====================================
+   MAIN PAGE
+   ===================================== */
+
+.invitation {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top, #fffdf7 0%, transparent 65%),
+    var(--cream);
+
+  animation: pageAppear 1.3s ease both;
+}
+
+@keyframes pageAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+section:not(.welcome-screen) {
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #a36e49;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+
+section h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  color: var(--wine);
+  margin-bottom: 30px;
+}
+
+
+/* =====================================
+   HOMEPAGE / BLENDED IMAGE
+   ===================================== */
+
+.hero {
+  background: #690f1b;
+  padding: 0 18px 45px !important;
+  color: #fff1df;
+  text-align: center;
+}
+
+
+/* NAVIGATION */
+
+.main-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(15px, 4vw, 35px);
+  padding: 24px 5px 40px;
+}
+
+.main-nav a {
+  color: #f4dfca;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  transition: color 0.3s;
+}
+
+.main-nav a:hover {
+  color: #e9bb7d;
+}
+
+
+/* INTRO TEXT */
+
+.hero-intro {
+  padding: 0 5px 24px;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.95rem, 3vw, 1.4rem);
+  letter-spacing: 3px;
+  line-height: 1.8;
+  color: #f4dfca;
+}
+
+
+/* IMAGE */
+
+.hero-image-area {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  height: min(125vw, 760px);
+  min-height: 480px;
+  overflow: hidden;
+  background: #690f1b;
+}
+
+.hero-couple {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 30%;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 9%,
+    black 78%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 9%,
+    black 78%,
+    transparent 100%
+  );
+}
+
+
+/* IMAGE BLENDING */
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #690f1b 0%,
+      transparent 18%,
+      transparent 65%,
+      #690f1b 100%
+    ),
+    linear-gradient(
+      to right,
+      #690f1b30,
+      transparent 18%,
+      transparent 82%,
+      #690f1b30
+    );
+}
+
+
+/* DATE OVER THE IMAGE */
+
+.hero-date {
+  position: absolute;
+  z-index: 2;
+  bottom: 35px;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  text-align: center;
+  color: #fff0dc;
+}
+
+.hero-date-text {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.2rem, 5vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-shadow: 0 2px 10px #30000a;
+}
+
+.date-divider {
+  width: 90px;
+  height: 1px;
+  background: #d7ad73;
+  margin: 22px auto;
+}
+
+.hero-time {
+  display: inline-block;
+  padding: 18px 25px;
+  min-width: 80%;
+  background: #e9cba9e8;
+  color: #4c1720;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  box-shadow: 0 5px 20px #30000a33;
+}
+
+.hero-bottom-text {
+  color: #e9cba9;
+  font-size: 1.25rem;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+
+/* =====================================
+   COUNTDOWN
+   ===================================== */
+
+.countdown-section {
+  background: var(--wine);
+  color: #fff4dc;
+}
+
+.countdown-section .eyebrow,
+.countdown-section h2 {
+  color: #f2d5a5;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.count-box {
+  width: 115px;
+  padding: 18px 8px;
+  border: 1px solid #d9b47788;
+  background: #ffffff0b;
+}
+
+.count-box strong {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 500;
+}
+
+.count-box span {
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.countdown-message {
+  margin-top: 25px;
+  font-size: 1.1rem;
+}
+
+
+/* =====================================
+   FAMILY CARDS
+   ===================================== */
+
+.family-section {
+  background:
+    linear-gradient(#fff8ebed, #fff8ebed),
+    url("assets/invitation-bg.jpeg") center / cover;
+}
+
+.family-grid {
+  max-width: 850px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.family-card {
+  padding: 35px 18px;
+  border: 1px solid #cba76d;
+  background: #fffaf0;
+  box-shadow: 0 10px 35px #56202a12;
+}
+
+.card-flower {
+  color: var(--gold);
+  font-size: 2rem;
+}
+
+.card-label {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #9a6a4d;
+  font-size: 0.85rem;
+  margin: 12px 0;
+}
+
+.family-card h3 {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.8rem;
+  color: var(--wine);
+  font-weight: 400;
+}
+
+.family-card p:not(.card-label) {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.and-symbol {
+  color: var(--gold);
+}
+
+.ornament-line {
+  height: 1px;
+  width: 65px;
+  background: var(--gold);
+  margin: 18px auto;
+}
+
+
+/* =====================================
+   GURUVAYUR WEDDING VENUE
+   ===================================== */
+
+.venue-section {
+  background: #f2e4d0;
+}
+
+.venue-image {
+  width: min(100%, 360px);
+  max-height: 470px;
+  object-fit: cover;
+
+  border: 7px solid #fff9ef;
+  outline: 1px solid var(--gold);
+
+  box-shadow: 0 12px 30px #3f081022;
+  margin: 5px auto 25px;
+}
+
+.venue-section h3 {
+  font-size: 2.2rem;
+  color: var(--wine);
+}
+
+.venue-section > p {
+  font-size: 1.2rem;
+  margin: 8px 0;
+}
+
+.venue-time {
+  color: var(--wine);
+  font-weight: 600;
+}
+
+
+/* BUTTONS */
+
+.outline-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 26px;
+
+  color: var(--wine);
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: transparent;
+
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.outline-button:hover {
+  background: var(--wine);
+  color: #fff4dc;
+}
+
+.map-note {
+  font-size: 0.9rem !important;
+  color: #82665a;
+}
+
+
+/* =====================================
+   AFTER-WEDDING CEREMONY
+   ===================================== */
+
+.after-section {
+  background:
+    linear-gradient(#fff8ebed, #fff8ebed),
+    url("assets/kerala-decor.jpeg") center / cover;
+}
+
+.after-card {
+  max-width: 600px;
+  margin: auto;
+  padding: 35px 22px;
+  border: 1px solid var(--gold);
+  background: #fffaf0;
+  box-shadow: 0 10px 35px #56202a12;
+}
+
+.after-card p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.after-card h3 {
+  font-size: 2rem;
+  color: var(--wine);
+  margin: 25px 0 10px;
+}
+
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+  padding: 55px 20px;
+  text-align: center;
+  background: var(--wine-dark);
+  color: #f9e9ce;
+}
+
+.footer-flower {
+  font-size: 2rem;
+  color: var(--gold);
+}
+
+footer h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 3rem;
+  font-weight: 400;
+  margin: 10px;
+}
+
+footer p {
+  font-size: 1.1rem;
+}
+
+.footer-date {
+  color: #e6c18a;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+   ===================================== */
+
+@media (max-width: 600px) {
+
+  section:not(.welcome-screen) {
+    padding: 55px 16px;
+  }
+
+  .hero {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .main-nav {
+    gap: 18px;
+    padding-top: 25px;
+    padding-bottom: 38px;
+  }
+
+  .main-nav a {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-intro {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+  }
+
+  .hero-image-area {
+    height: 125vw;
+    min-height: 480px;
+  }
+
+  .hero-couple {
+    object-position: center 30%;
+  }
+
+  .hero-date-text {
+    letter-spacing: 3px;
+  }
+
+  .family-grid {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+  }
+
+  .countdown {
+    gap: 8px;
+  }
+
+  .count-box {
+    width: calc(50% - 8px);
+    max-width: 145px;
+  }
+
+  .welcome-content {
+    padding: 25px;
+  }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
